@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Kronkelschrift</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/x-icon" href="favicon.png">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    </head>
+
+    <body onload="generate()"> 
+        <div class="container">
+            <div class="row m-4">
+                <!-- Input -->
+                <div class="col-md-7 me-5">
+                    <!-- Header -->
+                    <div class="border-bottom mb-4">
+                        <h2>Kronkelschrift</h2>
+                        <p class="text-secondary">An ornamental way of encoding text, by <a href="https://github.com/victorvoermans" class="link-secondary" target="_blank">Victor Voermans</a>, 2021.</p>
+                    </div>
+                    
+                    <!-- Text -->
+                    <h5>Text</h5>
+                    <p class="text-secondary">Kronkelschrift isn't designed to write very long texts; mostly just names, phrases, or maybe a short poem. The script also can't write spaces, but they aren't as necessary as you might think! Many writing systems around the world do or have done without them. In total, Kronkelschrift can encrypt 3<sup>3</sup> = 27 characters: the letters <b>a-z</b>, and a <b>comma</b>, which you can use to separate words or phrases. For numbers, you might use Roman numerals.</p>
+                    <div class="form mb-4">
+                        <textarea class="form-control font-monospace text-primary text-bg-light" spellcheck="false" id="input" name="input" style="height:120px;" oninput="generate()">whatyouseek,isseekingyou</textarea>
+                    </div>
+
+                    <!-- Width -->
+                    <h5>Width</h5>
+                    <div class="form-floating mb-4">
+                        <input type="range" class="form-range" id="width" name="width" value="4" min="2" max="20" step="1" oninput="generate()">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg">
+                            <!-- Colors -->
+                            <h5>Colors</h5>
+                            <div class="row mb-4">
+                                <div class="col-sm py-2">
+                                    <input type="color" class="form-control form-control-color w-100" id="backgroundColor" name="backgroundColor" value="#5A9D57" oninput="generate()">
+                                </div>
+                                <div class="col-sm py-2">
+                                    <input type="color" class="form-control form-control-color w-100" id="lineColor" name="lineColor" value="#F9F6E7" oninput="generate()">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <!-- Download -->
+                            <h5>Download</h5>
+                            <div class="row mb-4">
+                                <div class="col-sm py-2">
+                                    <button class="btn btn-primary w-100" onclick="downloadPNG()">.png</button>
+                                </div>
+                                <div class="col-sm py-2">
+                                    <button class="btn btn-primary w-100" onclick="downloadSVG()">.svg</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output -->
+                <div class="col-md">
+                    <div class="py-3">
+                        <svg id="svg" xmlns="umalla">
+                            <rect id="background" x="0" y="0" />
+                            <path id="line" style="stroke-linecap:square;" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src="kronkel.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    </body>
+</html>
+
+<!-- 
+
+For anyone who needs to know, this is how the script works. First, each letter is turned to a code of ones and zeroes:
+
+a 111
+b 1101
+c 11001
+d 1011
+e 10101
+f 101001
+g 10011
+h 100101
+i 1001001
+j 0111
+k 01101
+l 011001
+m 01011
+n 010101
+o 0101001
+p 010011
+q 0100101
+r 01001001
+s 00111
+t 001101
+u 0011001
+v 001011
+w 0010101
+x 00101001
+y 0010011
+z 00100101
+, 001001001
+
+Next, imagine a chess board. Each number of a text's code is laid out on the white tiles (the color of the upper left tile), in rows from left to right, top to bottom. A tile with a 0 on it gets its top and bottom edges drawn, while a tile with a 1 on it gets its right and left edges drawn. Finally, the outer egdes which don't touch a tile also get drawn. The image you end up with is just these drawn edges; the chess board pattern is just the underlying structure.
+
+Victor Voermans, 6 August 2025.
+
+-->
